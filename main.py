@@ -9,8 +9,8 @@ from google.genai import types
 
 app = FastAPI(title="J.A.R.V.I.S.")
 
-GEMINI_API_KEY = os.environ.get("AQ.Ab8RN6Ikn3Mk2NcMFIRaw8OXGSEbcBGp0INWiJLnD2Wj3DUy3Q")
-DATABASE_URL = os.environ.get("postgresql://neondb_owner:npg_KrzFJf50BqGO@ep-young-thunder-bi1bc89a-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require")
+GEMINI_API_KEY = "AQ.Ab8RN6Ikn3Mk2NcMFIRaw8OXGSEbcBGp0INWiJLnD2Wj3DUy3Q"
+DATABASE_URL = "postgresql://neondb_owner:npg_KrzFJf50BqGO@ep-young-thunder-bi1bc89a-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
 
 client = genai.Client(api_key=GEMINI_API_KEY)
 
@@ -19,8 +19,6 @@ def get_conn():
     return psycopg2.connect(DATABASE_URL)
 
 def init_db():
-    if not DATABASE_URL:
-        return
     conn = get_conn()
     cur = conn.cursor()
     cur.execute("""
@@ -96,9 +94,6 @@ async def health():
 
 @app.post("/chat")
 async def chat(req: ChatRequest):
-    if not GEMINI_API_KEY or not DATABASE_URL:
-        raise HTTPException(status_code=500, detail="Missing GEMINI_API_KEY or DATABASE_URL.")
-
     memories = get_all_memories()
     memory_block = "\n".join(f"- {m}" for m in memories) if memories else "No saved facts yet."
 
