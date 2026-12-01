@@ -9,10 +9,16 @@ from google.genai import types
 
 app = FastAPI(title="J.A.R.V.I.S.")
 
-GEMINI_API_KEY = "AQ.Ab8RN6Ikn3Mk2NcMFIRaw8OXGSEbcBGp0INWiJLnD2Wj3DUy3Q"
+GEMINI_API_KEY = "AQ.Ab8RN6Ln7HC2wCt8OBSaPrBZCBznuNSR25XZAVNvqNiUIqsc5Q"
 DATABASE_URL = "postgresql://neondb_owner:npg_KrzFJf50BqGO@ep-young-thunder-bi1bc89a-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
 
-client = genai.Client(api_key=GEMINI_API_KEY)
+client = genai.Client(
+    api_key=GEMINI_API_KEY,
+    http_options=types.HttpOptions(
+        api_version="v1beta",
+        headers={"x-goog-api-key": GEMINI_API_KEY}
+    )
+)
 
 # --- DATABASE SETUP ---
 def get_conn():
